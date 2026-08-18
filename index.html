@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* ===== RESET ===== */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+font-family: "Poppins", "Trebuchet MS", sans-serif;
+background: radial-gradient(circle at center, #0f2027 0%, #203a43 40%, #2c5364 100%);
+color: #fff;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-start;
+padding: 40px 20px;
+overflow-x: hidden;
+}
+
+/* ===== TÍTULOS ===== */
+h2 {
+font-family: "Orbitron", sans-serif;
+color: #00ff9d;
+margin-top: 10px;
+font-size: 1.5rem;
+text-shadow: 0 0 8px #00ff9d, 0 0 15px #00ffaa;
+}
+
+/* ===== INPUT ===== */
+input[type="text"] {
+background: rgba(255, 255, 255, 0.1);
+border: 2px solid #00ff9d;
+border-radius: 10px;
+padding: 12px 16px;
+color: #fff;
+font-size: 16px;
+width: 250px;
+margin-bottom: 15px;
+outline: none;
+transition: all 0.3s ease;
+text-align: center;
+}
+
+input[type="text"]::placeholder {
+color: #aaa;
+}
+
+input[type="text"]:focus {
+background: rgba(0, 255, 157, 0.1);
+box-shadow: 0 0 10px #00ff9d;
+}
+
+/* ===== BOTÃO ===== */
+button {
+background: linear-gradient(90deg, #00ff9d 0%, #00ffaa 100%);
+color: #000;
+border: none;
+border-radius: 10px;
+padding: 12px 20px;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.3s ease;
+box-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+}
+
+button:hover {
+transform: scale(1.05);
+box-shadow: 0 0 25px rgba(0, 255, 157, 0.8);
+}
+
+button:active {
+transform: scale(0.95);
+}
+
+/* ===== CONTEÚDO DO RESULTADO ===== */
+.resultado {
+margin-top: 40px;
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+/* ===== CARD DE PERSONAGEM ===== */
+.card {
+background: rgba(10, 10, 10, 0.9);
+border: 2px solid #00ffaa;
+border-radius: 15px;
+padding: 20px;
+text-align: center;
+width: 250px;
+box-shadow: 0 0 25px rgba(0, 255, 170, 0.3);
+transition: all 0.4s ease;
+animation: fadeIn 0.6s ease-in-out;
+}
+
+.card:hover {
+transform: translateY(-8px) scale(1.03);
+box-shadow: 0 0 35px rgba(0, 255, 170, 0.7);
+}
+
+/* ===== IMAGEM DO PERSONAGEM ===== */
+.card img {
+width: 150px;
+height: 150px;
+border-radius: 50%;
+border: 3px solid #00ffaa;
+box-shadow: 0 0 20px rgba(0, 255, 170, 0.5);
+margin-bottom: 10px;
+}
+
+/* ===== TEXTO DO CARD ===== */
+.card p {
+color: #ccc;
+margin-top: 5px;
+font-size: 1rem;
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeIn {
+from {
+    opacity: 0;
+    transform: scale(0.9);
+}
+to {
+    opacity: 1;
+    transform: scale(1);
+}
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 600px) {
+body {
+    padding: 20px;
+}
+
+input[type="text"] {
+    width: 100%;
+}
+
+button {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.card {
+    width: 90%;
+}
+}
+
+    </style>
+</head>
+<body>
+    <input type="text" id="id-personagem" placeholder="Seu id">
+
+    <button onclick="carregarPersonagem()">Carregar</button>
+    <div class="resultado">
+    </div>
+    <script>
+
+        // const resultado = document.querySelector(".resultado")
+        const idPersonagem = document.querySelector("#id-personagem")
+        const resultado = document.querySelector(".resultado")
+        
+        
+        async function carregarPersonagem(){
+            const url = `https://rickandmortyapi.com/api/character/${idPersonagem.value}`
+            const resposta = await fetch(url)
+            const dados = await resposta.json()
+            console.log(dados)
+            resultado.innerHTML = `
+            <div class="card">
+                <img src="${dados.image}" alt="${dados.name}">
+                
+                <h2>${dados.name}</h2>
+                <p>${dados.status}</p>
+            
+            </div>
+            `
+        }
+
+    </script>
